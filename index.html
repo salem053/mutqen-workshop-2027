@@ -142,7 +142,10 @@ html[data-theme="light"] .on-dark{display:none!important}
    العدّادات التنازلية
    ════════════════════════════════════════════════════════════ */
 .cd-label{font-size:22px;font-weight:600;color:var(--ink-3);margin-bottom:14px}
-.cd-segs{display:flex;justify-content:center;gap:16px}
+.cd-segs{display:flex;justify-content:center;gap:16px;direction:ltr}   /* من اليمين: الثواني ثم الدقائق ثم الساعات */
+.cd-seg{direction:rtl}
+/* النصوص متعددة الأسطر موزونة (مضبوطة الطرفين)، وآخر سطر يبدأ من اليمين */
+.tm-t,.slide .pad p:not([class]),.slide .pad li:not([class]),.caption{text-align:justify;text-justify:inter-word}
 .cd-seg{min-width:148px;padding:18px 20px 14px;border-radius:24px;background:var(--card);border:1px solid var(--line);
   display:flex;flex-direction:column;align-items:center}
 .cd-seg b{font-size:60px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;display:block}
@@ -1016,6 +1019,8 @@ body.remote .viewport,body.remote .progress,body.remote .controls,body.remote .c
   opacity:0;transform:translate3d(0,var(--dy,-16px),0);
   transition:opacity .4s var(--ease-out),transform .5s var(--ease-out),border-color .7s var(--ease-out),box-shadow .7s var(--ease-out)}
 .idef[data-row="top"] .idef-card{--dy:16px}
+.kj-l{display:block;white-space:nowrap}   /* أسطر بيان الأثر بعد المدّ (kashidaCard) */
+.kj-last{white-space:normal}
 .idef.on .idef-card{opacity:1;transform:none;
   transition:opacity .9s var(--ease-out) calc(var(--bd,0ms) + 420ms),transform 1.1s var(--ease-expo) calc(var(--bd,0ms) + 420ms),border-color .7s var(--ease-out),box-shadow .7s var(--ease-out)}
 .imp-def[data-step="1"] .idef[data-k="1"] .idef-card,.imp-def[data-step="2"] .idef[data-k="2"] .idef-card,.imp-def[data-step="3"] .idef[data-k="3"] .idef-card,
@@ -1876,7 +1881,7 @@ html.rm .slide::before{animation:none!important}
         <ol class="tm-list">
           <li class="tm-item b"><span class="tm-ico"><i data-icon="laptop"></i></span><span class="tm-t">جهاز حاسب آلي</span></li>
           <li class="tm-item b"><span class="tm-ico"><i data-icon="calendar"></i></span><span class="tm-t">التقويم الجامعي</span></li>
-          <li class="tm-item b"><span class="tm-ico"><i data-icon="sparkle"></i></span><span class="tm-t">أهم البرامج والفعاليات المتوقع إقامتها خلال الفترة القادمة<small>وتتقاطع مع برامج متقن</small></span></li>
+          <li class="tm-item b"><span class="tm-ico"><i data-icon="sparkle"></i></span><span class="tm-t">أهم البرامج والفعاليات المتوقع إقامتها خلال الفترة القادمة وتتقاطع مع برامج متقن</span></li>
         </ol>
       </div>
       <aside class="tomorrow tm-time b">
@@ -2688,12 +2693,71 @@ function prepareSlides() {
 
 /* بيان الأثر: كل تعريف يوضع فوق كلمته أو تحتها (الصف من data-row والعرض من data-w)، ثم يُرسم الخط المنقّط بينهما.
    تُحسب الأماكن بعد تحميل الخط، وتُحفظ متغيراتٍ على العناصر نفسها فتطابقها المعاينات */
+/* ضبط الطرفين بمدّ الحروف (ـ) لا بتوسيع المسافات: تُقسَّم الفقرة أسطرًا بالقياس، ثم يُمدّ كل سطر عدا الأخير
+   حتى يملأ عرض البطاقة. المدّ بعد حرف يتصل بما بعده، ويتوزع على الكلمات بالتناوب من آخر الكلمة، ولا يكسر «لا» ولا «ال» */
+const KJ = { dual: /[بتثجحخسشصضطظعغفقكلمنهيىئ]/, letter: /[آ-ي]/, mark: /[ً-ْٰ]/, perSlot: 4 };
+function kashidaSlots(w) {
+  const out = [];
+  for (let i = 1; i < w.length; i++) {
+    if (!KJ.letter.test(w[i])) continue;
+    let j = i - 1; while (j > 0 && KJ.mark.test(w[j])) j--;
+    if (!KJ.dual.test(w[j]) || (w[j] === 'ل' && /[اأإآ]/.test(w[i])) || (j === 1 && w.startsWith('ال'))) continue;
+    out.push(i);
+  }
+  return out.reverse();   /* من آخر الكلمة أولًا */
+}
+function kashidaReset(card) { if (card.dataset.src) { card.textContent = card.dataset.src; delete card.dataset.src; } }
+function kashidaCard(card) {
+  kashidaReset(card);
+  const src = card.textContent.trim().replace(/\s+/g, ' '), cs = getComputedStyle(card);
+  const W = card.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 1;
+  if (W <= 0) return;
+  /* القياس خارج الشريحة: البطاقات أثناء حركتها مائلة أو مكبّرة فيختلّ قياسها في مكانها */
+  const m = KJ.m || (KJ.m = document.body.appendChild(Object.assign(document.createElement('span'), { ariaHidden: 'true' })));
+  m.style.cssText = `position:fixed;left:-9999px;top:0;visibility:hidden;white-space:nowrap;direction:rtl;font-family:${cs.fontFamily};font-size:${cs.fontSize};font-weight:${cs.fontWeight};font-style:${cs.fontStyle};letter-spacing:${cs.letterSpacing};font-feature-settings:${cs.fontFeatureSettings}`;
+  const meas = t => { m.textContent = t; return m.getBoundingClientRect().width; };
+  /* ما يتسع في سطر واحد يبقى كما هو (ومنه العناصر التي عرضها بقدر نصها) */
+  if (meas(src) <= W + 2) return;
+  const words = src.split(' '), lines = [];
+  let cur = [];
+  words.forEach(w => { if (cur.length && meas([...cur, w].join(' ')) > W + 1) { lines.push(cur); cur = [w]; } else cur.push(w); });
+  if (cur.length) lines.push(cur);
+  const out = lines.map((ws, li) => {
+    if (li === lines.length - 1) return { t: ws.join(' '), sp: 0 };
+    const slots = ws.map(kashidaSlots), add = ws.map(w => new Array(w.length + 1).fill(0));
+    const order = [];   /* بالتناوب: أول موضع في كل كلمة، ثم الثاني... */
+    for (let r = 0; r < KJ.perSlot; r++) for (let k = 0; k < Math.max(0, ...slots.map(x => x.length)); k++) ws.forEach((w, wi) => { if (slots[wi][k] != null) order.push([wi, slots[wi][k]]); });
+    const build = () => ws.map((w, wi) => [...w].map((c, ci) => 'ـ'.repeat(add[wi][ci]) + c).join('')).join(' ');
+    /* مدّة واحدة في كل مرة: تُبقى إن اتسع لها السطر، وإلا تُترك ويُجرَّب الموضع التالي */
+    let t = build(), wNow = meas(t);
+    for (const [wi, ci] of order) {
+      if (W - wNow < 1) break;
+      add[wi][ci]++; const t2 = build(), w2 = meas(t2);
+      if (w2 <= W) { t = t2; wNow = w2; } else add[wi][ci]--;
+    }
+    const rest = W - wNow, gaps = ws.length - 1;
+    return { t, sp: gaps && rest > 0 ? rest / gaps : 0 };
+  });
+  card.dataset.src = src;
+  card.innerHTML = out.map((o, i) => `<span class="kj-l${i === out.length - 1 ? ' kj-last' : ''}"${o.sp ? ` style="word-spacing:${o.sp.toFixed(2)}px"` : ''}>${esc(o.t)}</span>`).join('');
+}
+
+/* المدّ نفسه لبقية النصوص الموزونة في كل الشرائح (نص خالص بلا عناصر داخله)؛ ذو السطر الواحد يبقى كما هو */
+const KJ_SEL = '.tm-t,.slide .pad p:not([class]),.slide .pad li:not([class]),.caption';
+function kashidaText() {
+  $$(KJ_SEL).forEach(el => {
+    if (mqMobile.matches) return kashidaReset(el);
+    if (el.dataset.src || !el.children.length) kashidaCard(el);
+  });
+}
+
 const IMP = { top: 92, bottom: 972, gap: 96, edge: 120, sep: 44, inset: 46 };
 function layoutImpact() {
   const s = $('.slide[data-id="impact-def"]');
-  if (!s || mqMobile.matches) return;
+  if (!s) return;
+  if (mqMobile.matches) { $$('.idef-card', s).forEach(kashidaReset); return; }
   const pad = $('.imp-pad', s), line = $('.imp-line', s), defs = $$('.idef', s);
-  defs.forEach(d => $('.idef-card', d).style.setProperty('--w', (+d.dataset.w || 520) + 'px'));
+  defs.forEach(d => { const c = $('.idef-card', d); c.style.setProperty('--w', (+d.dataset.w || 520) + 'px'); kashidaCard(c); });
   const rows = { top: defs.filter(d => d.dataset.row === 'top'), bot: defs.filter(d => d.dataset.row !== 'top') };
   const hOf = d => $('.idef-card', d).offsetHeight;
   const tH = Math.max(...rows.top.map(hOf)), bH = Math.max(...rows.bot.map(hOf)), lh = line.offsetHeight;
@@ -3643,9 +3707,9 @@ setupCountdowns();
 setupBreakBars();
 setupTimers();
 prepareSlides();
-layoutImpact();
-if (document.fonts) { document.fonts.ready.then(layoutImpact); document.fonts.addEventListener('loadingdone', layoutImpact); }
-onMq(mqMobile, layoutImpact);
+layoutImpact(); kashidaText();
+if (document.fonts) { document.fonts.ready.then(() => { layoutImpact(); kashidaText(); }); document.fonts.addEventListener('loadingdone', () => { layoutImpact(); kashidaText(); }); }
+onMq(mqMobile, () => { layoutImpact(); kashidaText(); });
 if (DAY) document.title = `${document.title} · ${DAY_NAME[DAY]}`;
 
 if (REMOTE) {
