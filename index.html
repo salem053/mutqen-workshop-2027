@@ -1105,6 +1105,240 @@ html.rm .j-fill::before,html.rm .j-fill::after,html.rm .j-node,html.rm .tomorrow
 html.rm .slide::before{animation:none!important}
 
 /* ════════════════════════════════════════════════════════════
+   الدليل التشغيلي لمتقن (اليوم الثاني، بعد شريحة عنوانه)
+   ════════════════════════════════════════════════════════════ */
+.gd-map,.gd-rules,.gd-path,.gd-mxw,.gd-two,.gd-tools,.gd-crit,.gd-arib{flex:1;min-width:0}
+.gd-card{background:var(--card);border:1px solid var(--line);border-radius:28px;transition-property:opacity,transform,border-color;transition-duration:.8s,1.25s,.3s}
+.gd-card:hover{border-color:rgba(73,185,118,.5)}
+/* البطاقات تنقلب إلى مكانها مجسّمة، وما بداخلها يظهر تباعًا */
+.gd-map,.gd-types,.gd-notes,.gd-steps,.gd-two,.gd-tools,.gd-crit,.gd-arib{perspective:1500px}
+.gd-flip.b{transform-origin:50% 100%;transition:opacity .8s var(--ease-out),transform 1.25s var(--ease-expo),border-color .3s}
+.gd-flip.b:not(.on){transform:rotateX(-62deg) translate3d(0,50px,0)}
+.gd-stg>*{opacity:0;transform:translate3d(0,18px,0);transition:opacity .6s var(--ease-out),transform .8s var(--ease-expo),border-color .3s;transition-delay:calc(var(--k,0) * 90ms + 380ms)}
+.on .gd-stg>*{opacity:1;transform:none}
+.gd-ic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:rgba(73,185,118,.13);color:var(--accent);font-size:28px}
+.gd-chap{display:inline-grid;place-items:center;min-width:46px;height:34px;padding:0 10px;border-radius:999px;background:var(--green);color:#04261C;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.gd-grad{color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text}
+
+/* المحاور: سبع بطاقات كفهرس */
+.gd-map{display:grid;grid-template-columns:repeat(7,1fr);gap:20px;align-content:center;padding-bottom:30px}
+.gd-ch{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:26px;padding:30px 24px 34px}
+.gd-ch-n{font-size:72px;font-weight:700;line-height:1;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;padding:.1em 0 .16em;margin:-.1em 0 -.16em;font-variant-numeric:tabular-nums}
+.gd-ch-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.gd-ch-ic{flex:none;width:56px;height:56px;border-radius:17px;display:grid;place-items:center;background:rgba(73,185,118,.13);color:var(--accent);font-size:30px}
+.gd-ch h3{font-size:27px;font-weight:700;line-height:1.4;min-height:5.6em}
+.gd-ch::after{content:"";position:absolute;right:0;left:0;bottom:0;height:5px;background:linear-gradient(270deg,var(--green),var(--green-2));transform:scaleX(0);transform-origin:100% 50%;transition:transform 1.1s var(--ease-expo) .55s}
+.gd-ch.on::after{transform:none}
+
+/* الضوابط: نوعا الورش بأرقامهما، ثم متى نؤجل ومتى نلغي */
+.gd-rules{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.gd-types,.gd-notes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.gd-type{padding:28px 30px 30px}
+.gd-type-h{display:flex;align-items:center;gap:16px;font-size:33px;font-weight:700;margin-bottom:22px}
+.gd-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gd-kpi{padding:22px 12px 18px;border-radius:20px;background:var(--card-2);text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.gd-kpi b{font-size:52px;font-weight:700;line-height:1.1;color:var(--accent);white-space:nowrap;font-variant-numeric:tabular-nums}
+.gd-kpi b small{font-size:26px;font-weight:600}
+.gd-kpi span{font-size:21px;color:var(--ink-2);line-height:1.35}
+.gd-note{display:flex;align-items:flex-start;gap:22px;padding:26px 30px}
+.gd-note>div{flex:1;min-width:0}
+.gd-note-ic{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;font-weight:700}
+.gd-note.warn{border-color:rgba(242,180,65,.34)}
+.gd-note.stop{border-color:rgba(240,100,90,.3)}
+.gd-note.warn .gd-note-ic{background:rgba(242,180,65,.16);color:var(--amber)}
+.gd-note.stop .gd-note-ic{background:rgba(240,100,90,.15);color:var(--red);font-size:28px}
+html[data-theme="light"] .gd-note.warn .gd-note-ic{color:#B57A10}
+html[data-theme="light"] .gd-note.stop .gd-note-ic{color:#D2463C}
+.gd-note h4{font-size:31px;font-weight:700;margin-bottom:6px}
+.gd-note p{font-size:23px;color:var(--ink-2);line-height:1.55}
+
+/* رحلة سفير البرامج: ست خطوات على مسار يمتد، والمراحل فوقها */
+.gd-path{display:flex;flex-direction:column;justify-content:center}
+.gd-phases{order:-1;display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-bottom:20px}
+.gd-phase{position:relative;text-align:center;font-size:26px;font-weight:700;color:var(--accent);padding-bottom:18px}
+.gd-phase::after{content:"";position:absolute;right:10px;left:10px;bottom:0;height:14px;border:3px solid currentColor;border-bottom:0;border-radius:12px 12px 0 0;opacity:.5}
+.gd-steps-wrap{position:relative}
+.gd-track{position:absolute;top:30px;right:8.333%;left:8.333%;height:4px;border-radius:2px;background:var(--ink-4)}
+.gd-fill{position:absolute;top:0;bottom:0;right:0;width:0;border-radius:2px;background:linear-gradient(270deg,var(--green),var(--green-2));box-shadow:0 0 18px rgba(73,185,118,.6);transition:width 1.1s var(--ease-io) .1s}
+.slide[data-step="2"] .gd-fill{width:20%}
+.slide[data-step="3"] .gd-fill{width:40%}
+.slide[data-step="4"] .gd-fill{width:60%}
+.slide[data-step="5"] .gd-fill{width:80%}
+.slide[data-step="6"] .gd-fill{width:100%}
+.gd-steps{display:grid;grid-template-columns:repeat(6,1fr);gap:18px}
+.gd-st{display:flex;flex-direction:column}
+.gd-st.b{transform-origin:50% 0;transition:opacity .8s var(--ease-out),transform 1.3s var(--ease-expo)}
+.gd-st.b:not(.on){transform:rotateX(38deg) translate3d(0,70px,-60px)}
+.gd-st-n{align-self:center;position:relative;z-index:1;width:64px;height:64px;margin-bottom:22px;border-radius:50%;display:grid;place-items:center;font-size:26px;font-weight:700;
+  background:var(--bg);border:3px solid var(--green);color:var(--accent);transition:background .6s .35s,color .6s .35s,box-shadow .6s .35s}
+.gd-st.on .gd-st-n{background:var(--green);color:#04261C;box-shadow:0 0 0 10px rgba(73,185,118,.14)}
+.gd-st-card{flex:1;padding:24px 22px 26px}
+.gd-st-card h3{font-size:27px;font-weight:700;line-height:1.3;margin:16px 0 10px}
+.gd-st-card p{font-size:22px;color:var(--ink-2);line-height:1.6}
+.gd-phase.b{transform:translate3d(0,-24px,0)}
+.gd-phase.b.on{transform:none}
+/* خطوات مجموعة عمل الجامعات: نفس المسار، والمدة في أعلى كل بطاقة */
+.gd-dur{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;padding:7px 16px;border-radius:999px;background:rgba(73,185,118,.13);color:var(--accent);font-size:21px;font-weight:700}
+.gd-dur svg{font-size:21px}
+.gd-steps.uni .gd-st-card{display:flex;flex-direction:column}
+.gd-steps.uni .gd-st-card p{font-size:23px}
+
+/* محاور النقاش: ست بطاقات في صفين، والسادسة تكتبها الجهة */
+.gd-axes{flex:1;min-width:0;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:24px 26px;align-content:center;perspective:1500px}
+.gd-ax{display:flex;flex-direction:column;gap:16px;padding:28px 32px 32px}
+.gd-ax-h{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gd-ax-n{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:700;background:var(--green);color:#04261C}
+.gd-ax h3{font-size:31px;font-weight:700;line-height:1.35}
+.gd-ax p{font-size:24px;color:var(--ink-2);line-height:1.55}
+.gd-ax.own{background:transparent;border:2px dashed rgba(73,185,118,.5)}
+.gd-ax.own .gd-ax-n{background:transparent;border:3px solid var(--green);color:var(--accent)}
+.gd-ax-line{flex:1;min-height:40px;border-bottom:2px dotted var(--ink-4)}
+.body:has(>.gd-axes){flex-direction:column;gap:24px}
+.body>.gd-axes{gap:20px 26px}
+.body>.gd-axes .gd-ax{gap:12px;padding:22px 30px 24px}
+.body>.gd-axes .gd-ax-n{width:52px;height:52px;font-size:25px}
+.body>.gd-axes .gd-ax-line{min-height:24px}
+.gd-method{flex:none;display:flex;align-items:center;justify-content:center;gap:16px;font-size:24px;font-weight:600}
+.gd-method-k{color:var(--ink-2);margin-left:8px}
+.gd-mt{display:inline-flex;align-items:center;gap:12px;padding:9px 22px 9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:700}
+.gd-mt b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px;background:var(--green);color:#04261C}
+.gd-mt+.gd-mt{position:relative;margin-right:26px}
+.gd-mt+.gd-mt::before{content:"";position:absolute;right:-30px;top:50%;width:12px;height:12px;margin-top:-6px;border-left:3px solid var(--accent);border-bottom:3px solid var(--accent);transform:rotate(45deg);opacity:.7}
+/* رحلة التمكين: كل خطوة بنقرة، والمسار يمتد عند بدء كل مرحلة */
+.slide .gd-j .j-fill{width:0}
+.slide .gd-j .j-fill::after{opacity:0;animation:none}
+.gd-j:has(.j-col:nth-child(2).on) .j-fill{width:50%}
+.gd-j:has(.j-col:nth-child(3).on) .j-fill{width:100%}
+.gd-j:has(.j-col:nth-child(2).on) .j-fill::after{opacity:1;animation:beat 1.6s ease-in-out infinite}
+.gd-j .gd-cards .j-card.b{transition:opacity .7s var(--ease-out),transform .95s var(--ease-expo),border-color .3s}
+
+/* الفئات المستهدفة: مصفوفة، والنقر على برنامج أو فئة يبرز عموده أو صفه */
+.gd-mxw{display:flex;flex-direction:column;justify-content:center}
+.gd-mx{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
+.gd-mx col.c0{width:410px}
+.gd-mx th,.gd-mx td{text-align:center;vertical-align:middle;transition:background .3s}
+.gd-mx thead th{vertical-align:bottom;padding:0 2px 12px}
+.gd-mx thead th button{width:100%;min-height:64px;padding:6px 2px;border-radius:14px;font-size:21px;font-weight:700;line-height:1.25;text-align:center;transition:background .25s,color .25s}
+.gd-mx button:hover{background:var(--card-2)}
+.gd-mx-corner{text-align:right!important;font-size:20px;font-weight:600;color:var(--ink-3);padding-bottom:22px!important}
+.gd-mx tbody tr{height:94px}
+.gd-mx tbody th,.gd-mx tbody td{border-top:1px solid var(--line)}
+.gd-mx tbody th{text-align:right;padding:0 0 0 10px}
+.gd-mx tbody th button{width:100%;padding:10px 16px;border-radius:14px;text-align:right;font-size:23px;font-weight:600;line-height:1.3;transition:background .25s}
+.gd-mx tbody th small{display:block;margin-top:2px;font-size:18px;font-weight:500;color:var(--ink-3)}
+.gd-mx tr.b{opacity:1;transform:none;transition:none}
+.gd-mx tbody th button{opacity:0;transform:translate3d(16px,0,0);transition:opacity .6s var(--ease-out),transform .8s var(--ease-expo),background .25s}
+.gd-mx tr.on th button{opacity:1;transform:none}
+.gd-mx td::before{transform:scale(0);opacity:0;transition:transform .7s var(--ease-expo),opacity .45s var(--ease-out);transition-delay:calc(var(--k,0) * 45ms + 100ms)}
+.gd-mx tr.on td::before{transform:none;opacity:1}
+.gd-mx .hl{background:rgba(73,185,118,.11)}
+.gd-mx thead .hl button{color:var(--accent)}
+.gd-mx[data-hl] tr.on td:not(.hl)::before{opacity:.16;transition-delay:0s}
+/* العلامات: أساسي دائرة خضراء بعلامة صح، ثانوي حلقة كهرمانية، وغير مستهدف علامة باهتة */
+.gd-mx td::before,.gd-mk{content:"";display:block;width:40px;height:40px;margin:auto;border-radius:50%;box-sizing:border-box}
+.gd-mx td.y::before,.gd-mk.y{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2304261C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4L18 8'/%3E%3C/svg%3E") center/24px no-repeat,var(--green);box-shadow:0 0 0 6px rgba(73,185,118,.12)}
+.gd-mx td.s::before,.gd-mk.s{border:3px solid var(--amber);background:linear-gradient(var(--amber),var(--amber)) center/14px 3px no-repeat}
+.gd-mx td.n::before,.gd-mk.n{width:30px;height:30px;border:2px solid var(--ink-4);
+  background:linear-gradient(45deg,transparent calc(50% - 1.2px),var(--ink-3) calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px)) center/12px 12px no-repeat,
+             linear-gradient(-45deg,transparent calc(50% - 1.2px),var(--ink-3) calc(50% - 1.2px) calc(50% + 1.2px),transparent calc(50% + 1.2px)) center/12px 12px no-repeat}
+html[data-theme="light"] .gd-mx td.s::before,html[data-theme="light"] .gd-mk.s{border-color:#D99A1E;background-image:linear-gradient(#D99A1E,#D99A1E)}
+.gd-legend{display:flex;justify-content:center;gap:44px;margin-top:26px;font-size:22px;color:var(--ink-2)}
+.gd-legend span{display:inline-flex;align-items:center;gap:12px}
+.gd-legend .gd-mk{display:inline-block;margin:0;width:30px;height:30px;background-size:18px,auto}
+.gd-legend .gd-mk.y{box-shadow:none}
+.gd-legend .gd-mk.s{background-size:10px 3px}
+.gd-legend .gd-mk.n{width:26px;height:26px;background-size:10px 10px}
+
+/* المواءمة مع التقويم: استثمر وتجنّب */
+.gd-two{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.gd-col{display:flex;flex-direction:column;padding:32px 40px 30px}
+.gd-col.ok{border-color:rgba(73,185,118,.32)}
+.gd-col.no{border-color:rgba(240,100,90,.28)}
+.gd-col-h{display:flex;align-items:center;gap:18px;font-size:42px;font-weight:700;margin-bottom:10px}
+.gd-col-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:32px}
+.gd-col.ok .gd-col-ic{background:var(--green);color:#04261C}
+.gd-col.no .gd-col-ic{background:rgba(240,100,90,.15);color:var(--red)}
+html[data-theme="light"] .gd-col.no .gd-col-ic{color:#D2463C}
+.gd-col .gd-list{flex:1;justify-content:space-evenly;gap:0}
+.gd-col .gd-list li{padding-top:14px;padding-bottom:14px;border-top:1px solid var(--line)}
+.gd-list{display:flex;flex-direction:column;gap:14px}
+.gd-list li{position:relative;padding-right:34px;font-size:27px;line-height:1.5}
+.gd-list li::before{content:"";position:absolute;right:4px;top:calc(.75em - 6px);width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.gd-col .gd-list li::before{top:calc(14px + .75em - 6px)}
+.gd-col.no .gd-list li::before{background:var(--red)}
+.gd-list.sm{gap:12px}
+.gd-list.sm li{padding-right:28px;font-size:23px;color:var(--ink-2)}
+.gd-list.sm li::before{width:9px;height:9px;top:calc(.75em - 4.5px)}
+
+/* الأدلة والأدوات: ثلاث بطاقات بأزرار روابط */
+.gd-tools{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-content:center}
+.gd-tool{display:flex;flex-direction:column;gap:18px;padding:30px 32px 32px;min-height:470px}
+.gd-tool-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.gd-tool-n{font-size:60px;font-weight:700;line-height:1;color:transparent;background:var(--grad);-webkit-background-clip:text;background-clip:text;padding:.1em 0 .16em;margin:-.1em 0 -.16em}
+.gd-tag{font-size:21px;font-weight:700;padding:7px 18px;border-radius:999px;background:rgba(73,185,118,.13);color:var(--accent)}
+.gd-tool h3{font-size:31px;font-weight:700;line-height:1.38}
+.gd-tool .gd-list{flex:1}
+.gd-btns{display:flex;flex-wrap:wrap;gap:12px}
+.gd-btns .btn{height:60px;padding:0 26px;font-size:22px;text-decoration:none}
+.gd-btns .btn svg{font-size:22px}
+
+/* معايير اختيار الميسرين: ثمانية في صفين */
+.gd-crit{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:18px 24px}
+.gd-cr{display:flex;align-items:center;gap:24px;padding:16px 30px}
+.gd-cr>div{flex:1;min-width:0}
+.gd-cr-n{flex:none;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;font-weight:700;background:var(--green);color:#04261C}
+.gd-cr h3{font-size:29px;font-weight:700;line-height:1.3}
+.gd-cr p{font-size:23px;color:var(--ink-2);line-height:1.45;margin-top:4px}
+
+/* رحلة التمكين: على هيئة رحلة البرنامج، بخطوات مرقّمة */
+.gd-j .j-cols{padding-top:96px}
+.gd-j .j-track{top:128px}
+.gd-j .j-phase{font-size:32px;line-height:1.25;margin:10px 0 16px}
+.gd-j .j-phase small{display:block;font-size:20px;font-weight:600;color:var(--ink-3);margin-bottom:4px}
+.gd-j .j-card{display:flex;align-items:center;gap:16px;padding:15px 22px;margin-bottom:12px}
+.gd-j .j-card h4{font-size:24px;font-weight:600;line-height:1.4}
+.gd-sn{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:20px;font-weight:700;background:rgba(73,185,118,.13);color:var(--accent)}
+
+/* أريب: ثلاث مراحل بينها أسهم، والتقييمات في أسفلها */
+.gd-arib{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:64px;align-content:center}
+.gd-stage{position:relative;display:flex;flex-direction:column;gap:14px;padding:30px 32px}
+.gd-stage-k{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;color:var(--ink-3)}
+.gd-stage-n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:21px;font-weight:700;background:var(--green);color:#04261C}
+.gd-stage h3{font-size:35px;font-weight:700;line-height:1.3;margin-bottom:6px}
+.gd-stage .gd-list{flex:1;margin-bottom:10px}
+.gd-stage+.gd-stage::before{content:"";position:absolute;right:-42px;top:50%;width:20px;height:20px;margin-top:-10px;border-left:4px solid var(--accent);border-bottom:4px solid var(--accent);border-radius:0 0 0 3px;transform:rotate(45deg)}
+.gd-evals{display:flex;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px dashed var(--ink-4)}
+.gd-eval{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:999px;font-size:21px;font-weight:700;background:rgba(201,168,106,.15);color:var(--gold-ink)}
+.gd-eval svg{font-size:22px}
+
+html.rm .gd-stg>*,html.rm .gd-mx td::before,html.rm .gd-mx tbody th button,html.rm .gd-fill,html.rm .gd-st-n,html.rm .gd-ch::after{transition-duration:.01s!important;transition-delay:0s!important}
+
+/* الجوال (لم يُراجَع بصريًا؛ العرض على الشاشة) */
+@media (orientation: portrait) and (max-width: 900px){
+  .gd-map,.gd-types,.gd-notes,.gd-two,.gd-tools,.gd-crit,.gd-arib,.gd-steps,.gd-axes{grid-template-columns:1fr;gap:12px}
+  .gd-ax{padding:16px 18px;border-radius:18px;gap:8px} .gd-ax h3{font-size:18px} .gd-ax p{font-size:14px} .gd-ax-n{width:36px;height:36px;font-size:16px} .gd-ax-line{min-height:16px}
+  .gd-ch{min-height:0;flex-direction:row;align-items:center;gap:14px;padding:14px 16px}
+  .gd-ch-n{font-size:30px} .gd-ch-ic{width:36px;height:36px;font-size:18px;margin:0;border-radius:10px} .gd-ch h3{font-size:17px;min-height:0}
+  .gd-type,.gd-note,.gd-col,.gd-tool,.gd-stage,.gd-cr,.gd-st-card{padding:16px 18px;border-radius:18px}
+  .gd-type-h{font-size:19px;margin-bottom:12px;gap:10px} .gd-ic{width:34px;height:34px;font-size:18px;border-radius:10px}
+  .gd-kpis{grid-template-columns:1fr 1fr;gap:8px} .gd-kpi{padding:12px 8px} .gd-kpi b{font-size:26px} .gd-kpi b small{font-size:15px} .gd-kpi span{font-size:13px}
+  .gd-note{gap:12px} .gd-note-ic{width:36px;height:36px;font-size:18px} .gd-note h4{font-size:18px} .gd-note p{font-size:15px}
+  .gd-phases,.gd-track{display:none} .gd-st-n{align-self:flex-start;width:36px;height:36px;font-size:16px;margin-bottom:8px;border-width:2px}
+  .gd-st-card h3{font-size:18px;margin:8px 0 6px} .gd-st-card p{font-size:14px}
+  .gd-mxw{display:block;overflow-x:auto} .gd-mx{min-width:820px} .gd-mx col.c0{width:170px} .gd-mx thead th button{font-size:12px;min-height:40px}
+  .gd-mx tbody tr{height:54px} .gd-mx tbody th button{font-size:13px;padding:6px 8px} .gd-mx tbody th small{font-size:11px}
+  .gd-mx td::before{width:24px;height:24px;background-size:15px,auto} .gd-mx td.n::before{width:18px;height:18px}
+  .gd-legend{flex-wrap:wrap;gap:14px;font-size:14px;margin-top:14px}
+  .gd-col-h{font-size:22px} .gd-col-ic{width:38px;height:38px;font-size:18px}
+  .gd-list li{font-size:16px;padding-right:22px} .gd-list.sm li{font-size:15px;padding-right:20px}
+  .gd-tool h3,.gd-stage h3{font-size:19px} .gd-tool-n{font-size:30px} .gd-tag{font-size:13px} .gd-btns .btn{height:44px;font-size:15px;padding:0 16px}
+  .gd-cr{gap:12px} .gd-cr h3{font-size:18px} .gd-cr p{font-size:14px} .gd-cr-n{width:36px;height:36px;font-size:16px}
+  .gd-stage+.gd-stage::before{display:none} .gd-eval{font-size:13px}
+  .gd-j .j-phase{font-size:20px} .gd-j .j-phase small{font-size:13px} .gd-j .j-card h4{font-size:16px} .gd-sn{width:30px;height:30px;font-size:14px}
+  .gd-chap{min-width:32px;height:24px;font-size:13px}
+}
+
+/* ════════════════════════════════════════════════════════════
    الجوال بالوضع الطولي: عمود واحد قابل للتمرير
    ════════════════════════════════════════════════════════════ */
 @media (orientation: portrait) and (max-width: 900px){
@@ -1507,7 +1741,7 @@ html.rm .slide::before{animation:none!important}
 </section>
 
 <!-- ═════════ 3 · التلاوة ═════════ -->
-<section class="slide sec" data-id="quran" data-title="التلاوة" data-curtain="آيات من الذكر الحكيم" data-fx="dust">
+<section class="slide sec" data-novideo-drop data-id="quran" data-title="التلاوة" data-curtain="آيات من الذكر الحكيم" data-fx="dust">
   <div class="sec-pad">
     <div class="q-art rv"><img src="img/quran.svg" alt=""></div>
     <h2 class="q-title"><span class="mask"><span>آيات من الذكر الحكيم</span></span></h2>
@@ -1517,7 +1751,7 @@ html.rm .slide::before{animation:none!important}
 </section>
 
 <!-- ▶ فاصل بعد التلاوة -->
-<section class="slide sec nextup" data-title="فاصل">
+<section class="slide sec nextup" data-novideo-drop data-title="فاصل">
   <div class="sec-pad">
     <div class="logo logo-l rv">
       <img class="on-dark" src="img/logo-color-light.webp" alt="متقن">
@@ -1673,7 +1907,7 @@ html.rm .slide::before{animation:none!important}
 </section>
 
 <!-- ═════════ 9ب · فيديو إنجازات متقن (يليه فاصل ثم الإطار الاستراتيجي) ═════════ -->
-<section class="slide sec" data-id="wins" data-title="التعريف بمتقن">
+<section class="slide sec" data-novideo-drop data-id="wins" data-title="التعريف بمتقن">
   <div class="sec-pad">
     <div class="logo logo-l rv">
       <img class="on-dark" src="img/logo-color-light.webp" alt="متقن">
@@ -1967,7 +2201,311 @@ html.rm .slide::before{animation:none!important}
     <div class="rv"><span class="d-lab">تقديم</span><p class="d-name">م. عبدالرحمن باعوم</p></div>
   </div>
 </section>
-<!-- ▼ مكان عرض المتحدث: م. عبدالرحمن باعوم -->
+<!-- ▼ عرض م. عبدالرحمن باعوم: الدليل التشغيلي لمتقن (من «الدليل التشغيلي لمتقن - العرض المنسق.pptx») -->
+
+<!-- ═════════ 18أ · الدليل: المحاور ═════════ -->
+<section class="slide" data-id="guide-map" data-title="الدليل التشغيلي: المحاور">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="book"></i>نظرة عامة</p>
+      <h2 class="title"><span class="mask"><span>محاور الدليل التشغيلي</span></span></h2>
+    </header>
+    <div class="body">
+      <ol class="gd-map">
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">01</span><span class="gd-ch-ic"><i data-icon="checklist"></i></span></div><h3>ضوابط التسجيل والتأجيل والإلغاء</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">02</span><span class="gd-ch-ic"><i data-icon="route"></i></span></div><h3>رحلة سفير البرامج في تنفيذ البرنامج</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">03</span><span class="gd-ch-ic"><i data-icon="target"></i></span></div><h3>الفئات المستهدفة لكل برنامج</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">04</span><span class="gd-ch-ic"><i data-icon="calendar"></i></span></div><h3>مواءمة الخطة مع التقويم</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">05</span><span class="gd-ch-ic"><i data-icon="book"></i></span></div><h3>الأدلة والأدوات</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">06</span><span class="gd-ch-ic"><i data-icon="users"></i></span></div><h3>الميسرون: المعايير والتمكين والتأهيل</h3></li>
+        <li class="gd-ch gd-card gd-flip b"><div class="gd-ch-top"><span class="gd-ch-n">07</span><span class="gd-ch-ic"><i data-icon="discuss"></i></span></div><h3>مساحة نقاش ومجموعة عمل الجامعات</h3></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18ب · الدليل: التسجيل والتأجيل والإلغاء ═════════ -->
+<section class="slide" data-id="guide-rules" data-title="الدليل التشغيلي: التسجيل والتأجيل والإلغاء">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="checklist"></i>ضوابط التنفيذ</p>
+      <h2 class="title"><span class="mask"><span>التسجيل والتأجيل والإلغاء</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-rules">
+        <div class="gd-types">
+          <article class="gd-type gd-card gd-flip b">
+            <h3 class="gd-type-h"><span class="gd-ic"><i data-icon="user"></i></span>ورش المهارات الشخصية</h3>
+            <div class="gd-kpis gd-stg">
+              <div class="gd-kpi"><b>40–70</b><span>حد أدنى للتسجيل</span></div>
+              <div class="gd-kpi"><b>25–35</b><span>حد أدنى للحضور</span></div>
+              <div class="gd-kpi"><b>5 <small>أيام</small></b><span>الإعلان قبل البرنامج</span></div>
+              <div class="gd-kpi"><b>يومان</b><span>مهلة الإلغاء قبل الموعد</span></div>
+            </div>
+          </article>
+          <article class="gd-type gd-card gd-flip b">
+            <h3 class="gd-type-h"><span class="gd-ic"><i data-icon="building"></i></span>ورش المهارات المهنية</h3>
+            <div class="gd-kpis gd-stg">
+              <div class="gd-kpi"><b>100</b><span>حد أدنى للتسجيل</span></div>
+              <div class="gd-kpi"><b>50</b><span>حد أدنى للحضور</span></div>
+              <div class="gd-kpi"><b>10 <small>أيام</small></b><span>الإعلان قبل البرنامج</span></div>
+              <div class="gd-kpi"><b>5 <small>أيام</small></b><span>مهلة الإلغاء قبل الموعد</span></div>
+            </div>
+          </article>
+        </div>
+        <div class="gd-notes">
+          <article class="gd-note warn gd-card gd-flip b"><span class="gd-note-ic">!</span><div><h4>متى نؤجّل؟</h4><p>لظروف خارجة عن قدرة (متقن – الشريك – الميسر)، ويكون التأجيل قبل الإعلان عن البرنامج.</p></div></article>
+          <article class="gd-note stop gd-card gd-flip b"><span class="gd-note-ic"><i data-icon="close"></i></span><div><h4>متى نلغي؟</h4><p>عند ضعف التنسيق أو عدم اكتمال نصاب التسجيل، وفي المهلة المحددة لكل نوع.</p></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18ج · الدليل: رحلة المنسق (المسار يمتد مع كل خطوة) ═════════ -->
+<section class="slide" data-id="guide-path" data-title="الدليل التشغيلي: رحلة سفير البرامج">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="route"></i>أدوار سفير البرامج</p>
+      <h2 class="title"><span class="mask"><span>رحلة سفير البرامج في تنفيذ البرنامج</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-path">
+        <!-- الخطوات أولًا في الترتيب ليُبنى كل منها بنقرة؛ والمراحل بعدها تظهر مع أول خطوة فيها (data-step) وتُعرض فوقها -->
+        <div class="gd-steps-wrap">
+          <div class="gd-track" aria-hidden="true"><i class="gd-fill"></i></div>
+          <ol class="gd-steps">
+            <li class="gd-st b" data-step="p1"><span class="gd-st-n">1</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="calendar"></i></span><h3>التخطيط والاعتماد</h3><p class="gd-d">خطة البرامج السنوية تُعتمد من الجهة ثم من مدير المشروع في متقن، مع تنسيق الموعد مع الميسر</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">2</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="mic"></i></span><h3>الإعلان</h3><p class="gd-d">استلام الإعلان ورابط التسجيل عبر أسانا، ونشره في قنوات الجهة ومستفيديها</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">3</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="users"></i></span><h3>نصاب التسجيل</h3><p class="gd-d">التأكد من الحد الأدنى للمسجلين لاتخاذ قرار التنفيذ من عدمه</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">4</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="building"></i></span><h3>جاهزية المقر</h3><p class="gd-d">حجز القاعة المناسبة وتجهيزها، وتوفير الضيافة</p></div></li>
+            <li class="gd-st b" data-step="p5"><span class="gd-st-n">5</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="flag"></i></span><h3>إدارة التنفيذ</h3><p class="gd-d">الترحيب بالميسر والمشاركين، والتعريف بمتقن، والتوثيق، وإغلاق البرنامج</p></div></li>
+            <li class="gd-st b" data-step="p6"><span class="gd-st-n">6</span><div class="gd-st-card gd-card"><span class="gd-ic"><i data-icon="seal"></i></span><h3>التقرير والشهادات</h3><p class="gd-d">متابعة تحضير المشاركين وحصولهم على الشهادات، ورفع التقرير على الرابط</p></div></li>
+          </ol>
+        </div>
+        <div class="gd-phases">
+          <span class="gd-phase b" data-step="p1" style="grid-column:span 4">قبل البرنامج</span>
+          <span class="gd-phase b" data-step="p5">يوم البرنامج</span>
+          <span class="gd-phase b" data-step="p6">بعد البرنامج</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18د · الدليل: الفئات المستهدفة (النقر على برنامج أو فئة يبرزها) ═════════ -->
+<section class="slide" data-id="guide-target" data-title="الدليل التشغيلي: الفئات المستهدفة">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="target"></i>الفئات المستهدفة</p>
+      <h2 class="title"><span class="mask"><span>الفئة المناسبة لكل برنامج</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-mxw">
+        <table class="gd-mx">
+          <colgroup><col class="c0"><col span="14"></colgroup>
+          <thead class="rv"><tr>
+            <th class="gd-mx-corner">الفئة / البرنامج</th>
+            <th><button type="button">دال</button></th><th><button type="button">وازن</button></th><th><button type="button">فرق</button></th><th><button type="button">خطط</button></th><th><button type="button">روشتة</button></th><th><button type="button">لبيب</button></th><th><button type="button">تعلم</button></th><th><button type="button">بوصلة</button></th><th><button type="button">سند</button></th><th><button type="button">قدرة</button></th><th><button type="button">اعمل بوعي</button></th><th><button type="button">ملتقى مكين</button></th><th><button type="button">ملتقى جدير</button></th><th><button type="button">رحلة الشغف</button></th>
+          </tr></thead>
+          <tbody>
+            <tr class="b"><th><button type="button">ثالث ثانوي<small>(18 عامًا)</small></button></th><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="s"></td><td class="s"></td><td class="s"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="y"></td><td class="n"></td><td class="n"></td></tr>
+            <tr class="b"><th><button type="button">طلاب الجامعة<small>(19–20)</small></button></th><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="n"></td><td class="n"></td><td class="n"></td><td class="y"></td><td class="n"></td><td class="s"></td></tr>
+            <tr class="b"><th><button type="button">طلاب الجامعة<small>(21–26)</small></button></th><td class="y"></td><td class="y"></td><td class="s"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="s"></td><td class="n"></td><td class="y"></td><td class="y"></td><td class="s"></td><td class="y"></td></tr>
+            <tr class="b"><th><button type="button">حديثو التخرج غير الملتحقين بسوق العمل<small>(24–28)</small></button></th><td class="y"></td><td class="y"></td><td class="s"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="n"></td><td class="y"></td><td class="n"></td></tr>
+            <tr class="b"><th><button type="button">حديثو التوظيف<small>(24–28)</small></button></th><td class="y"></td><td class="y"></td><td class="n"></td><td class="y"></td><td class="y"></td><td class="s"></td><td class="s"></td><td class="s"></td><td class="y"></td><td class="y"></td><td class="y"></td><td class="n"></td><td class="y"></td><td class="n"></td></tr>
+          </tbody>
+        </table>
+        <div class="gd-legend rv"><span><i class="gd-mk y"></i>مستهدف أساسي</span><span><i class="gd-mk s"></i>مستهدف ثانوي</span><span><i class="gd-mk n"></i>غير مستهدف</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18هـ · الدليل: مواءمة الخطة مع التقويم ═════════ -->
+<section class="slide" data-id="guide-calendar" data-title="الدليل التشغيلي: مواءمة الخطة مع التقويم">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="calendar"></i>قبل وضع خطة البرامج</p>
+      <h2 class="title"><span class="mask"><span>مواءمة الخطة مع التقويم</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-two">
+        <article class="gd-col ok gd-card gd-flip b" data-step="c1">
+          <h3 class="gd-col-h"><span class="gd-col-ic"><i data-icon="check"></i></span>استثمر</h3>
+          <ul class="gd-list">
+            <li class="b" data-step="c1">المواسم المتوائمة مع البرامج: بداية الفصل ونهايته، الأيام العالمية، يوم المهنة</li>
+            <li class="b">الفعاليات والملتقيات القائمة بإضافة ورشة متقن المناسبة لها</li>
+            <li class="b">تخصيص برامج لمجموعات طلابية: رواد الأندية، قادة فرق التطوع، فرق العمل</li>
+            <li class="b">تخصيص برامج للطلاب الدوليين</li>
+            <li class="b">استهداف المستجدين أو الخريجين ببرامج تناسبهم</li>
+          </ul>
+        </article>
+        <article class="gd-col no gd-card gd-flip b" data-step="c2">
+          <h3 class="gd-col-h"><span class="gd-col-ic"><i data-icon="close"></i></span>تجنّب</h3>
+          <ul class="gd-list">
+            <li class="b" data-step="c2">الإجازات الفصلية والقصيرة</li>
+            <li class="b">احتفالات اليوم الوطني</li>
+            <li class="b">احتفالات يوم التأسيس</li>
+            <li class="b">الاختبارات النصفية والنهائية</li>
+            <li class="b">أيام البرامج والفعاليات الكبيرة في الجهة الشريكة</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18و · الدليل: الأدلة والأدوات (الأزرار تفتح الروابط في نافذة جديدة) ═════════ -->
+<section class="slide" data-id="guide-tools" data-title="الدليل التشغيلي: الأدلة والأدوات">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="book"></i>أدلة ونماذج</p>
+      <h2 class="title"><span class="mask"><span>الأدلة والأدوات</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-tools">
+        <article class="gd-tool gd-card gd-flip b" data-step="t1">
+          <div class="gd-tool-top"><span class="gd-tool-n">01</span><span class="gd-tag">للجهات الشريكة</span></div>
+          <h3>دليل سياسات البيئة التعليمية والتوثيق الإعلامي</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="t1">النشر والتوثيق الإعلامي للبرامج والتقرير</li>
+            <li class="b">مواصفات القاعات المناسبة (بيئة التعلم)</li>
+            <li class="b">ضيافة البرامج والملتقيات</li>
+          </ul>
+          <div class="gd-btns"><a class="btn btn-primary" href="https://drive.google.com/file/d/1dCKM-6Hsjj5W8ws2KIpVn0kL7kvZR9iE/view?usp=drive_link" target="_blank" rel="noopener">فتح الدليل<i data-icon="popout"></i></a></div>
+        </article>
+        <article class="gd-tool gd-card gd-flip b" data-step="t2">
+          <div class="gd-tool-top"><span class="gd-tool-n">02</span><span class="gd-tag" dir="ltr">Asana</span></div>
+          <h3>متابعة المهام عبر أسانا</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="t2">طريقة التسجيل في المنصة</li>
+            <li class="b">آلية تغيير الإعدادات</li>
+            <li class="b">الوصول إلى الإشعارات</li>
+            <li class="b">آلية إتمام المهام</li>
+          </ul>
+          <div class="gd-btns"><a class="btn btn-primary" href="https://drive.google.com/file/d/1g8V_em7I73M-4ZH09GKBQDZ3lMTYwQM6/view?usp=sharing" target="_blank" rel="noopener">فيديو الشرح<i data-icon="popout"></i></a><a class="btn btn-ghost" href="https://asana.com/logged-in" target="_blank" rel="noopener">دخول أسانا<i data-icon="popout"></i></a></div>
+        </article>
+        <article class="gd-tool gd-card gd-flip b" data-step="t3">
+          <div class="gd-tool-top"><span class="gd-tool-n">03</span><span class="gd-tag">بعد التنفيذ</span></div>
+          <h3>نموذج تقرير البرامج</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="t3">يرفعه سفير البرامج بعد تنفيذ كل برنامج</li>
+            <li class="b">يوثّق التنفيذ وفق دليل تنفيذ وتوثيق البرامج</li>
+          </ul>
+          <div class="gd-btns"><a class="btn btn-primary" href="https://form.asana.com/?k=u6KdUKg3PZYzmAHIPGcVFw&amp;d=1199351756268725" target="_blank" rel="noopener">فتح النموذج<i data-icon="popout"></i></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18ز · الدليل: معايير اختيار الميسرين (صفًا صفًا) ═════════ -->
+<section class="slide" data-id="guide-criteria" data-title="الدليل التشغيلي: معايير اختيار الميسرين">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="users"></i>الشركاء الأفراد</p>
+      <h2 class="title"><span class="mask"><span>معايير اختيار الميسرين</span></span></h2>
+    </header>
+    <div class="body">
+      <ol class="gd-crit">
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">1</span><div><h3>المعايير النظامية</h3><p>تنطبق عليه المعايير القانونية لدى الجهة الشريكة ومتقن</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">2</span><div><h3>الارتباط بالجهة</h3><p>موظف أو متعاون أو عضو هيئة تدريس لدى الجهة الشريكة</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">3</span><div><h3>الاعتماد المهني</h3><p>شهادة معتمدة في التيسير أو التدريب، مثل TOT أو مبادئ التيسير</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">4</span><div><h3>الرسالة</h3><p>رسالة سامية نحو المجتمع، خاصةً فئة الشباب</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">5</span><div><h3>التوافق مع متقن</h3><p>منتجات شخصية تتقاطع مع توجهات متقن: المهارات الناعمة، اكتشاف الذات، التخطيط الشخصي</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">6</span><div><h3>الخبرة والجدارة</h3><p>يعمل مع فئة الشباب ويمتلك الجدارات الأساسية في التيسير</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">7</span><div><h3>العمر</h3><p>من 26 إلى 50 سنة، باستثناء البرامج النوعية</p></div></li>
+        <li class="gd-cr gd-card gd-flip b"><span class="gd-cr-n">8</span><div><h3>من داخل الجهات الشريكة</h3><p>أن يكون سعودي الجنسية، مع مراعاة التنوع بين الذكور والإناث</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18ح · الدليل: رحلة التمكين والتعاقد مع الميسر (بأسلوب رحلة البرنامج) ═════════ -->
+<section class="slide" data-id="guide-enable" data-title="الدليل التشغيلي: رحلة التمكين والتعاقد مع الميسر">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="users"></i>الشركاء الأفراد</p>
+      <h2 class="title"><span class="mask"><span>رحلة التمكين والتعاقد مع الميسر</span></span></h2>
+    </header>
+    <div class="body journey gd-j">
+      <div class="j-track rv"><i class="j-fill"></i></div>
+      <div class="j-cols">
+        <div class="j-col b" data-step="e1">
+          <div class="j-node">1</div>
+          <h3 class="j-phase"><small>المرحلة الأولى</small>الاستقطاب</h3>
+          <div class="gd-cards">
+            <article class="j-card b" data-step="e1"><span class="gd-sn">1</span><h4>تعبئة نموذج الاستقطاب (البيانات وانطباق المعايير)</h4></article>
+            <article class="j-card b"><span class="gd-sn">2</span><h4>التواصل مع المرشح لعرض برامج متقن وتحديد البرنامج المناسب له</h4></article>
+          </div>
+        </div>
+        <div class="j-col b" data-step="e2">
+          <div class="j-node">2</div>
+          <h3 class="j-phase"><small>المرحلة الثانية</small>التأهيل والاعتماد</h3>
+          <div class="gd-cards">
+            <article class="j-card b" data-step="e2"><span class="gd-sn">3</span><h4>المشاركة في برنامج أريب للتأهيل</h4></article>
+            <article class="j-card b"><span class="gd-sn">4</span><h4>تقديم ورشة حضورية كاملة</h4></article>
+            <article class="j-card b"><span class="gd-sn">5</span><h4>تقييم الميسر</h4></article>
+            <article class="j-card b"><span class="gd-sn">6</span><h4>الاعتذار أو توقيع اتفاقية لمدة سنة ميلادية</h4></article>
+          </div>
+        </div>
+        <div class="j-col b" data-step="e3">
+          <div class="j-node">3</div>
+          <h3 class="j-phase"><small>المرحلة الثالثة</small>التمكين والمتابعة</h3>
+          <div class="gd-cards">
+            <article class="j-card b" data-step="e3"><span class="gd-sn">7</span><h4>إضافة السفير إلى مجموعة السفراء</h4></article>
+            <article class="j-card b"><span class="gd-sn">8</span><h4>البدء في تقديم برامج متقن</h4></article>
+            <article class="j-card b"><span class="gd-sn">9</span><h4>التقييم السنوي للميسر وإرسال بريد بالاستمرار من عدمه</h4></article>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 18ط · الدليل: مراحل التأهيل في برنامج أريب ═════════ -->
+<section class="slide" data-id="guide-arib" data-title="الدليل التشغيلي: مراحل التأهيل (أريب)">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="users"></i>برنامج أريب لتأهيل السفراء</p>
+      <h2 class="title"><span class="mask"><span>مراحل التأهيل على برامج متقن</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-arib">
+        <article class="gd-stage gd-card gd-flip b" data-step="a1">
+          <p class="gd-stage-k"><span class="gd-stage-n">1</span>المرحلة الأولى</p>
+          <h3>معايشة تجربة المتعلم</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="a1">المشاركة في الورشة (أون لاين) كمتعلم وإتمام متطلبات شهادة الحضور</li>
+            <li class="b">لقاء تعريفي بمراحل التأهيل القادمة</li>
+          </ul>
+        </article>
+        <article class="gd-stage gd-card gd-flip b" data-step="a2">
+          <p class="gd-stage-k"><span class="gd-stage-n">2</span>المرحلة الثانية</p>
+          <h3>المدارسة والممارسة</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="a2">التسليم: لقاء عن بُعد لعرض محتوى الورشة وتسليم الأدلة والعروض</li>
+            <li class="b">الاستعداد الفردي، ومع مجموعة تعلم من الميسرين</li>
+            <li class="b">لقاء عن بُعد لتقديم أجزاء من الورشة وتوحيد أساليب التقديم</li>
+            <li class="b">اختبار معرفي عن بُعد شرط للإكمال: الاجتياز 34 من 40</li>
+            <li class="b" data-step="ae923">ورشة «منهجية متقن في تيسير ورش العمل»</li>
+          </ul>
+          <div class="gd-evals b" data-step="ae923"><span class="gd-eval"><i data-icon="seal"></i>تقييم 1</span><span class="gd-eval"><i data-icon="seal"></i>تقييم 2</span></div>
+        </article>
+        <article class="gd-stage gd-card gd-flip b" data-step="a3">
+          <p class="gd-stage-k"><span class="gd-stage-n">3</span>المرحلة الثالثة</p>
+          <h3>التطبيق العملي</h3>
+          <ul class="gd-list sm">
+            <li class="b" data-step="a3">تقديم الورشة كاملة من الميسر وتقييمها النهائي</li>
+            <li class="b" data-step="ae1780">الاعتماد كميسر للورشة وتوقيع اتفاقية التعاون</li>
+          </ul>
+          <div class="gd-evals b" data-step="ae1780"><span class="gd-eval"><i data-icon="seal"></i>تقييم 3</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ▶ الفقرة التالية: مساحة نقاش – مجموعات -->
 <section class="slide sec nextup" data-next="2.3">
@@ -1978,6 +2516,27 @@ html.rm .slide::before{animation:none!important}
     </div>
     <div class="d-rule rv"></div>
     <p class="nu-name"><span class="mask"><span>ورشة التخطيط مع الشركاء <span class="grad-text">2027م</span></span></span></p>
+  </div>
+</section>
+
+<!-- ═════════ 19أ · مساحة نقاش: محاور النقاش (من الدليل التشغيلي) ═════════ -->
+<section class="slide" data-id="discuss-axes" data-title="مساحة نقاش: محاور النقاش">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="discuss"></i>مساحة نقاش</p>
+      <h2 class="title"><span class="mask"><span>محاور النقاش</span></span></h2>
+    </header>
+    <div class="body">
+      <ol class="gd-axes">
+        <li class="gd-ax gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">1</span><span class="gd-ic"><i data-icon="calendar"></i></span></div><h3>التخطيط ومواءمة التقويم</h3><p class="gd-d">كيف نختار مواعيد لا تتعارض مع الاختبارات والإجازات وفعاليات الجهة؟</p></li>
+        <li class="gd-ax gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">2</span><span class="gd-ic"><i data-icon="mic"></i></span></div><h3>الإعلان وبلوغ نصاب التسجيل</h3><p class="gd-d">كيف نصل إلى الفئة المستهدفة ونحقق الحد الأدنى للتسجيل والحضور؟</p></li>
+        <li class="gd-ax gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">3</span><span class="gd-ic"><i data-icon="building"></i></span></div><h3>جاهزية التنفيذ وبيئة التعلم</h3><p class="gd-d">ما الذي يعيق تجهيز القاعة والضيافة وإدارة يوم البرنامج؟</p></li>
+        <li class="gd-ax gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">4</span><span class="gd-ic"><i data-icon="form"></i></span></div><h3>التوثيق والتقارير ومتابعة أسانا</h3><p class="gd-d">كيف نضمن رفع التقرير وإصدار الشهادات ومتابعة المهام في وقتها؟</p></li>
+        <li class="gd-ax gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">5</span><span class="gd-ic"><i data-icon="users"></i></span></div><h3>ترشيح الميسرين وتأهيلهم</h3><p class="gd-d">ما تحديات ترشيح ميسرين من داخل الجهة وإتمامهم برنامج أريب؟</p></li>
+        <li class="gd-ax own gd-card gd-flip b"><div class="gd-ax-h"><span class="gd-ax-n">6</span><span class="gd-ic"><i data-icon="pen"></i></span></div><h3>محور من الجهة</h3><p class="gd-d">تحدٍّ خاص بجهتكم تقترحه المجموعة:</p><span class="gd-ax-line" aria-hidden="true"></span></li>
+      </ol>
+      <div class="gd-method b"><span class="gd-method-k">منهجية النقاش لكل محور:</span><span class="gd-mt"><b>1</b>التحدي</span><span class="gd-mt"><b>2</b>السبب والأثر</span><span class="gd-mt"><b>3</b>الحل</span><span class="gd-mt"><b>4</b>المسؤول</span></div>
+    </div>
   </div>
 </section>
 
@@ -2014,6 +2573,31 @@ html.rm .slide::before{animation:none!important}
     </div>
     <div class="d-rule rv"></div>
     <p class="nu-name"><span class="mask"><span>ورشة التخطيط مع الشركاء <span class="grad-text">2027م</span></span></span></p>
+  </div>
+</section>
+
+<!-- ═════════ 20أ · مجموعة عمل الجامعات: ست خطوات (المسار يمتد مع كل خطوة) ═════════ -->
+<section class="slide" data-id="uni-steps" data-title="مجموعة عمل الجامعات: خطوات تحديد البرامج">
+  <div class="pad">
+    <header class="head">
+      <p class="eyebrow rv"><i data-icon="calendar"></i>مجموعة عمل الجامعات</p>
+      <h2 class="title"><span class="mask"><span>تحديد البرامج المستهدفة لعام 2027</span></span></h2>
+    </header>
+    <div class="body">
+      <div class="gd-path">
+        <div class="gd-steps-wrap">
+          <div class="gd-track" aria-hidden="true"><i class="gd-fill"></i></div>
+          <ol class="gd-steps uni">
+            <li class="gd-st b"><span class="gd-st-n">1</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>15 دقيقة</span><p class="gd-d">الاطلاع على برامج متقن عبر البطاقات، والتحديد الأولي للبرامج</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">2</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>15 دقيقة</span><p class="gd-d">قراءة نتائج المسح الميداني الخاص بالجامعة واستخراج أهم النتائج</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">3</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>10 دقيقة</span><p class="gd-d">مراجعة التقويم الجامعي وأبرز برامج الجامعة وفعالياتها المتوائمة مع برامج متقن</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">4</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>15 دقيقة</span><p class="gd-d">كتابة البرامج المختارة بشكل نهائي في بطاقة التحقق</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">5</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>10 دقيقة</span><p class="gd-d">توزيع البرامج على التقويم بناءً على احتياج الجامعة</p></div></li>
+            <li class="gd-st b"><span class="gd-st-n">6</span><div class="gd-st-card gd-card"><span class="gd-dur"><i data-icon="clock"></i>25 دقيقة</span><p class="gd-d">رفع البرامج على رابط الخطة الخاصة بالجامعة</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2296,7 +2880,9 @@ const LS = {
    لكل عرض موضعه المحفوظ، فلا يفتح اليوم الثاني على شريحة من الأول */
 const DAY = (v => (v === '1' || v === '2' ? v : ''))(new URLSearchParams(location.search).get('day'));
 const DAY_NAME = { 1: 'اليوم الأول', 2: 'اليوم الثاني' };
-const KEY_SLIDE = 'mutqen27.slide' + (DAY ? '.day' + DAY : ''), KEY_THEME = 'mutqen27.theme', KEY_CALM = 'mutqen27.calm', KEY_FX = 'mutqen27.fx', KEY_SW = 'mutqen27.sw';
+/* نسخة «بدون الفيديوهات» (?novideo=1): تُحذف شريحة التلاوة وفاصلها وشريحة فيديو التعريف بمتقن (data-novideo-drop) */
+const NOVIDEO = new URLSearchParams(location.search).get('novideo') === '1';
+const KEY_SLIDE = 'mutqen27.slide' + (DAY ? '.day' + DAY : '') + (NOVIDEO ? '.nv' : ''), KEY_THEME = 'mutqen27.theme', KEY_CALM = 'mutqen27.calm', KEY_FX = 'mutqen27.fx', KEY_SW = 'mutqen27.sw';
 calm = LS.get(KEY_CALM) === '1';
 let fxOn = LS.get(KEY_FX) !== '0';                 // الجزيئات المتحركة في شرائح الأقسام
 function applyMotion() { reduced = calm || mqReduce.matches; root.classList.toggle('rm', reduced); }
@@ -2355,6 +2941,7 @@ const ICONS = {
   moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
   play: '<path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/>',
   pause: '<rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor" stroke="none"/>',
   reset: '<path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/>',
@@ -2667,7 +3254,7 @@ function prepareSlides() {
   let day = '1';
   $$('.slide', deck).forEach(s => {
     if (s.dataset.day) day = s.dataset.day; else s.dataset.day = day;
-    if (DAY && s.dataset.day !== DAY) s.remove();
+    if ((DAY && s.dataset.day !== DAY) || (NOVIDEO && s.hasAttribute('data-novideo-drop'))) s.remove();
   });
   slides = $$('.slide', deck);
   slides.forEach((s, i) => {
@@ -2681,6 +3268,7 @@ function prepareSlides() {
     if (s.hasAttribute('data-intro') && !$('.intro', s)) s.insertAdjacentHTML('beforeend', `<div class="intro" aria-hidden="true">${markSVG()}</div>`);
     $$('.rv', s).forEach((el, j) => el.style.setProperty('--i', j));
     $$('.mask', s).forEach((el, j) => el.style.setProperty('--mi', j));
+    $$('.gd-stg, .gd-mx tbody tr', s).forEach(l => [...l.children].forEach((c, k) => c.style.setProperty('--k', k)));
     s._steps = computeSteps(s);
     s.setAttribute('aria-roledescription', 'شريحة');
     s.setAttribute('aria-label', `${i + 1}: ${s.dataset.title || ''}`);
@@ -2726,7 +3314,8 @@ function kashidaCard(card) {
     if (li === lines.length - 1) return { t: ws.join(' '), sp: 0 };
     const slots = ws.map(kashidaSlots), add = ws.map(w => new Array(w.length + 1).fill(0));
     const order = [];   /* بالتناوب: أول موضع في كل كلمة، ثم الثاني... */
-    for (let r = 0; r < KJ.perSlot; r++) for (let k = 0; k < Math.max(0, ...slots.map(x => x.length)); k++) ws.forEach((w, wi) => { if (slots[wi][k] != null) order.push([wi, slots[wi][k]]); });
+    /* الأعمدة الضيقة: مدّ أكثر حتى لا تتسع الفراغات بين الكلمات */
+    for (let r = 0, per = W < 340 ? 8 : KJ.perSlot; r < per; r++) for (let k = 0; k < Math.max(0, ...slots.map(x => x.length)); k++) ws.forEach((w, wi) => { if (slots[wi][k] != null) order.push([wi, slots[wi][k]]); });
     const build = () => ws.map((w, wi) => [...w].map((c, ci) => 'ـ'.repeat(add[wi][ci]) + c).join('')).join(' ');
     /* مدّة واحدة في كل مرة: تُبقى إن اتسع لها السطر، وإلا تُترك ويُجرَّب الموضع التالي */
     let t = build(), wNow = meas(t);
@@ -2743,7 +3332,7 @@ function kashidaCard(card) {
 }
 
 /* المدّ نفسه لبقية النصوص الموزونة في كل الشرائح (نص خالص بلا عناصر داخله)؛ ذو السطر الواحد يبقى كما هو */
-const KJ_SEL = '.tm-t,.slide .pad p:not([class]),.slide .pad li:not([class]),.caption';
+const KJ_SEL = '.tm-t,.slide .pad p:not([class]),.slide .pad li:not([class]),.caption,.gd-d,.gd-list li,.gd-j .j-card h4';
 function kashidaText() {
   $$(KJ_SEL).forEach(el => {
     if (mqMobile.matches) return kashidaReset(el);
@@ -2812,6 +3401,7 @@ const HOOKS = {
   team: { step: (s, n) => teamApply(s, n) },
   sched1: { enter: updateNow },
   sched2: { enter: updateNow },
+  'guide-target': { leave: s => $$('.gd-mx', s).forEach(mxClear) },
   /* الختام: قصاصات احتفالية من الزاويتين، والنقر بعدها يطلق المزيد */
   closing: { revealed: s => setTimeout(() => { if (slides[S.cur] === s) FX.cannons(); }, 950) },
   closing1: { revealed: s => setTimeout(() => { if (slides[S.cur] === s) FX.cannons(); }, 950) },
@@ -2821,6 +3411,17 @@ const HOOKS = {
   quran: VIDEO_HOOK,
   wins: VIDEO_HOOK,
 };
+/* الفئات المستهدفة: النقر على برنامج يبرز عموده، وعلى فئة يبرز صفها، والنقر ثانيةً يلغي الإبراز */
+function mxClear(t) { $$('.hl', t).forEach(c => c.classList.remove('hl')); delete t.dataset.hl; }
+$$('.gd-mx').forEach(t => t.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const cell = b.closest('th'), row = cell.parentElement, isCol = row.parentElement.tagName === 'THEAD';
+  const key = isCol ? 'c' + cell.cellIndex : 'r' + row.rowIndex, same = t.dataset.hl === key;
+  mxClear(t); if (same) return;
+  t.dataset.hl = key;
+  if (isCol) $$('tr', t).forEach(r => r.cells[cell.cellIndex].classList.add('hl'));
+  else [...row.cells].forEach(c => c.classList.add('hl'));
+}));
 function hook(s, name, ...args) { const h = HOOKS[s.dataset.id]; if (h && typeof h[name] === 'function') h[name](s, ...args); }
 
 /* العدّ التصاعدي للأرقام */
@@ -3569,7 +4170,7 @@ function openPanel() {
   renderPanel(deckState());
 }
 function openPopout() {
-  const url = new URL(location.href); url.search = '?panel=1' + (DAY ? '&day=' + DAY : ''); url.hash = '';   /* اللوحة تبني شرائح اليوم نفسه فتتطابق الأرقام */
+  const url = new URL(location.href); url.search = '?panel=1' + (DAY ? '&day=' + DAY : '') + (NOVIDEO ? '&novideo=1' : ''); url.hash = '';   /* اللوحة تبني شرائح اليوم نفسه فتتطابق الأرقام */
   const w = window.open(url.href, 'mutqen27-panel', 'popup=yes,width=1280,height=820');
   if (w) { popWin = w; closeOverlay(); }
 }
